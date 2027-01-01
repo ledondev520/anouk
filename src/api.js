@@ -60,8 +60,8 @@ export async function extractStructuredData(emailBody, emailId) {
     return jsonString;
 }
 
-export async function generateReply(emailBody, emailId) {
-    return await callAI('Generate a potential reply to this email:', emailBody, emailId, 'reply');
+export async function generateReply(emailBody, emailId, cacheKey = 'reply') {
+    return await callAI('Generate a potential reply to this email:', emailBody, emailId, cacheKey);
 }
 
 export async function generateInboxSummary(emailSummaries) {

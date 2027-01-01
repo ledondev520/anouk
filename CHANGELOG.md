@@ -16,4 +16,7 @@ No version has been tagged in this repository yet (1.0.0 is published on npm). C
 - Gmail integration through gmail-js.
 - Documentation site.
 
+### Fixed
+- Gmail example: automatic replies are generated per email instead of reusing the first cached reply (#11).
+
 [Unreleased]: https://github.com/Skelf-Research/anouk/commits/main
