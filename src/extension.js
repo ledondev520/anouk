@@ -2,6 +2,7 @@
 
 import $ from 'jquery';
 import { generateSummary, extractStructuredData, generateReply, generateInboxSummary, AIService } from './api.js';
+import { generateUnsubscribeReply, generateAcknowledgementReply } from './autoReply.js';
 import { defaultConfig } from './aiConfig.js';
 import { createSettingsPanel, toggleSettingsPanel } from './settingsPanel.js';
 
@@ -370,10 +371,10 @@ async function sendAutomaticReply(email, rule) {
     
     switch(rule.action) {
         case 'unsubscribe':
-            replyContent = await generateUnsubscribeReply(email);
+            replyContent = await generateUnsubscribeReply(email, generateReply);
             break;
         case 'acknowledge':
-            replyContent = await generateAcknowledgementReply(email);
+            replyContent = await generateAcknowledgementReply(email, generateReply);
             break;
         default:
             console.error('Unknown auto-reply action:', rule.action);
@@ -383,20 +384,4 @@ async function sendAutomaticReply(email, rule) {
     // Use gmail.js to send the reply
     window.gmail.tools.add_to_gmail(replyContent);
     console.log('Automatic reply sent:', replyContent);
-}
-
-async function generateUnsubscribeReply(email) {
-    const prompt = `Generate a polite email reply requesting to unsubscribe from the newsletter or mailing list. 
-    The original email subject was: "${email.subject}"
-    It was sent from: ${email.from}`;
-    
-    return await generateReply(prompt);
-}
-
-async function generateAcknowledgementReply(email) {
-    const prompt = `Generate a brief email reply acknowledging receipt of an order confirmation. 
-    The original email subject was: "${email.subject}"
-    It was sent from: ${email.from}`;
-    
-    return await generateReply(prompt);
 }
